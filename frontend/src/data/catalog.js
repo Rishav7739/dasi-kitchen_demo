@@ -1,3 +1,50 @@
+export const SERVICE_CARDS = [
+  {
+    id: 'svc-food',
+    title: 'FOOD DELIVERY',
+    subtitle: 'FROM RESTAURANTS',
+    offer: 'UPTO 60% OFF',
+    href: '#restaurants',
+    category: 'all',
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'svc-grocery',
+    title: 'INSTAMART',
+    subtitle: 'INSTANT GROCERY',
+    offer: 'UPTO 60% OFF',
+    href: '#groceries',
+    category: 'groceries',
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'svc-dineout',
+    title: 'DINEOUT',
+    subtitle: 'EAT OUT & SAVE MORE',
+    offer: 'UPTO 50% OFF',
+    href: '#restaurants',
+    category: 'all',
+    image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=400&q=80',
+  },
+];
+
+export const FOOD_OPTIONS = [
+  { id: 'fo-1', label: 'Burgers', query: 'burger', category: 'all', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-2', label: 'Pizzas', query: '', category: 'pizza', image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-3', label: 'Cakes', query: 'dessert', category: 'all', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-4', label: 'Biryani', query: 'biryani', category: 'indian', image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-5', label: 'Rolls', query: 'roll', category: 'all', image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-6', label: 'North Indian', query: '', category: 'indian', image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-7', label: 'Pasta', query: 'pasta', category: 'pizza', image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-8', label: 'Ice Cream', query: 'ice', category: 'all', image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-9', label: 'Chinese', query: 'ramen', category: 'asian', image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-10', label: 'Paratha', query: 'dosa', category: 'indian', image: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-11', label: 'Salad', query: '', category: 'healthy', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-12', label: 'Chole Bhature', query: 'chaat', category: 'indian', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-13', label: 'Shawarma', query: 'shawarma', category: 'all', image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=240&q=80' },
+  { id: 'fo-14', label: 'Kebab', query: 'tandoor', category: 'indian', image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=240&q=80' },
+];
+
 export const CATEGORIES = [
   {
     id: 'all',

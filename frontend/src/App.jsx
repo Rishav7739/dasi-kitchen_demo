@@ -1,6 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Sparkles, RotateCcw, Truck, ArrowUpRight, Flame, ShieldCheck } from 'lucide-react';
-import { CATEGORIES, COLLECTIONS, GROCERY_ITEMS, RESTAURANTS } from './data/catalog';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  RotateCcw,
+  MapPin,
+  ChevronDown,
+  Search,
+  X,
+  ArrowRight,
+  ArrowLeft,
+  Loader2,
+} from 'lucide-react';
+import {
+  CATEGORIES,
+  FOOD_OPTIONS,
+  GROCERY_ITEMS,
+  RESTAURANTS,
+  SERVICE_CARDS,
+} from './data/catalog';
 import {
   INITIAL_ORDERS,
   INITIAL_PARTNERS,
@@ -9,7 +24,6 @@ import {
   ROLE_DEFINITIONS,
 } from './data/roles';
 import { Navbar } from './components/Navbar';
-import { SearchBar } from './components/SearchBar';
 import { RestaurantCard } from './components/RestaurantCard';
 import { GroceryCard } from './components/GroceryCard';
 import { CartDialog } from './components/CartDialog';
@@ -31,6 +45,15 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortBy, setSortBy] = useState('relevance'); // relevance | rating | fastest
   const [selectedRestaurant, setSelectedRestaurant] = useState(null);
+  const foodCarouselRef = useRef(null);
+
+  const scrollFoodCarousel = (direction) => {
+    if (!foodCarouselRef.current) return;
+    foodCarouselRef.current.scrollBy({
+      left: direction * 360,
+      behavior: 'smooth',
+    });
+  };
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -320,181 +343,192 @@ export default function App() {
           />
         ) : (
           <>
-        {/* Hero Section */}
-        <section className="border-b border-ink-primary/10 bg-surface-canvas py-8 dark:border-surface-canvas/15 dark:bg-surface-inverse sm:py-12">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="grid items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-[var(--radius-xs)] bg-surface-inverse px-3 py-1.5 text-xs font-bold text-brand-accent dark:border dark:border-surface-canvas/20 dark:bg-ink-primary">
-                  <Truck className="h-4 w-4" aria-hidden="true" />
-                  <span>Hot Meals in 25 mins • Express Groceries in 12 mins</span>
-                </div>
+        {/* Swiggy-Style Vibrant Orange Hero + 3 Service Cards */}
+        <section className="relative overflow-hidden bg-brand-accent pt-8 pb-12 sm:pt-12 sm:pb-16">
+          {/* Decorative Side Food Photography (matches reference composition) */}
+          <img
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=80"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute top-6 -left-16 hidden h-64 w-64 rounded-full object-cover shadow-2xl ring-8 ring-surface-canvas/15 xl:block"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&q=80"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute top-6 -right-16 hidden h-64 w-64 rounded-full object-cover shadow-2xl ring-8 ring-surface-canvas/15 xl:block"
+          />
 
-                <h1 className="mt-4 text-lg font-bold tracking-tight text-ink-primary dark:text-surface-canvas sm:text-[36px] sm:leading-[1.15]">
-                  Order Food Online, Groceries &amp; Explore Top Restaurants
-                </h1>
+          <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6">
+            <h1 className="mx-auto max-w-3xl text-[28px] leading-[1.18] font-extrabold tracking-tight text-surface-canvas sm:text-[44px]">
+              Order food &amp; groceries. Discover best restaurants. Dasi it!
+            </h1>
 
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-primary/80 dark:text-surface-canvas/80">
-                  Freshly prepared dishes from neighborhood kitchens and daily pantry
-                  essentials—delivered straight to your door with transparent pricing.
-                </p>
-
-                <div className="mt-6">
-                  <SearchBar
-                    value={searchQuery}
-                    onChange={setSearchQuery}
-                    isLoading={false}
-                    error=""
-                    onClear={() => setSearchQuery('')}
-                  />
-                </div>
-
-                {/* Trust Metrics Strip */}
-                <ul className="mt-6 grid grid-cols-3 gap-3 border-t border-ink-primary/10 pt-5 dark:border-surface-canvas/15 list-none m-0 p-0">
-                  <li>
-                    <p className="text-md font-bold text-ink-primary dark:text-surface-canvas">25 mins</p>
-                    <p className="text-xs text-ink-primary/70 dark:text-surface-canvas/70">Hot kitchen avg</p>
-                  </li>
-                  <li>
-                    <p className="text-md font-bold text-brand-accent">12 mins</p>
-                    <p className="text-xs text-ink-primary/70 dark:text-surface-canvas/70">Express groceries</p>
-                  </li>
-                  <li>
-                    <p className="text-md font-bold text-ink-primary dark:text-surface-canvas">4.8 ★</p>
-                    <p className="text-xs text-ink-primary/70 dark:text-surface-canvas/70">Verified kitchens</p>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Hero Visual Collage Card */}
-              <div className="lg:col-span-5">
-                <div className="surface-inverse relative overflow-hidden rounded-[var(--radius-md)] bg-surface-inverse p-6 text-surface-canvas shadow-[var(--shadow-card)] dark:border dark:border-surface-canvas/15">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="overflow-hidden rounded-[var(--radius-sm)] aspect-[4/3]">
-                      <img
-                        src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80"
-                        alt="Smoked butter chicken bowl"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div className="overflow-hidden rounded-[var(--radius-sm)] aspect-[4/3]">
-                      <img
-                        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80"
-                        alt="Wood-fired Neapolitan pizza"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-accent">
-                    <Sparkles className="h-4 w-4" aria-hidden="true" />
-                    <span>Chef’s Daily Spotlight</span>
-                  </div>
-                  <h2 className="mt-1.5 text-lg font-bold text-surface-canvas">
-                    20% Off First Kitchen &amp; Grocery Bundle
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-surface-canvas/80">
-                    Combine any restaurant main with 12-minute express produce in a single
-                    checkout with zero extra service fees.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    <a
-                      href="#restaurants"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-xs)] bg-brand-accent px-5 py-2.5 text-sm font-bold text-surface-inverse no-underline transition-opacity duration-[var(--duration-instant)] hover:opacity-90"
-                    >
-                      <span>Browse Restaurants</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                    <a
-                      href="#groceries"
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-xs)] border border-surface-canvas/30 px-5 py-2.5 text-sm font-semibold text-surface-canvas no-underline transition-colors duration-[var(--duration-instant)] hover:border-brand-accent hover:text-brand-accent"
-                    >
-                      Shop Groceries
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Visual Category Ribbon */}
-            <div className="mt-10">
-              <h2 className="text-md font-bold text-ink-primary dark:text-surface-canvas">
-                What’s on your mind?
-              </h2>
-              <ul
-                aria-label="Filter by category"
-                className="mt-4 flex gap-4 overflow-x-auto pb-2 list-none m-0 p-0"
+            {/* Dual Location + Search Pill Row */}
+            <div className="mx-auto mt-7 flex max-w-3xl flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={handleCycleLocation}
+                disabled={locationState === 'loading'}
+                aria-busy={locationState === 'loading'}
+                title={`Delivery location: ${ADDRESSES[addressIdx]}. Click to switch.`}
+                className="flex min-h-[54px] items-center justify-between gap-2 rounded-[var(--radius-sm)] bg-surface-canvas px-4 py-3 text-left text-sm font-semibold text-ink-primary shadow-[var(--shadow-card)] transition-transform active:scale-[0.99] sm:w-[42%]"
               >
-                {categoriesData.map((cat) => {
-                  const active = selectedCategory === cat.id;
-                  return (
-                    <li key={cat.id} className="shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCategory(cat.id)}
-                        aria-pressed={active}
-                        className={`group flex min-h-[44px] flex-col items-center gap-2 rounded-[var(--radius-md)] border px-3 py-2.5 text-xs font-bold transition-all duration-[var(--duration-instant)] ${
-                          active
-                            ? 'border-ink-primary bg-surface-inverse text-surface-canvas shadow-[var(--shadow-card)] dark:border-brand-accent dark:bg-brand-accent dark:text-surface-inverse'
-                            : 'border-ink-primary/10 bg-surface-canvas text-ink-primary hover:border-ink-primary/40 dark:border-surface-canvas/15 dark:bg-ink-primary dark:text-surface-canvas dark:hover:border-brand-accent'
-                        }`}
-                      >
-                        <span className="h-14 w-14 overflow-hidden rounded-[var(--radius-sm)] bg-surface-inverse/10">
-                          <img
-                            src={cat.image}
-                            alt=""
-                            aria-hidden="true"
-                            className="h-full w-full object-cover transition-transform duration-[var(--duration-instant)] group-hover:scale-105"
-                          />
-                        </span>
-                        <span className="whitespace-nowrap">{cat.label}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+                <span className="flex min-w-0 items-center gap-2.5">
+                  {locationState === 'loading' ? (
+                    <Loader2 className="h-5 w-5 shrink-0 animate-spin text-brand-accent" aria-hidden="true" />
+                  ) : (
+                    <MapPin className="h-5 w-5 shrink-0 text-brand-accent" aria-hidden="true" />
+                  )}
+                  <span className="truncate text-ink-primary/80">
+                    {locationState === 'loading' ? 'Updating location…' : ADDRESSES[addressIdx]}
+                  </span>
+                </span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-ink-primary/70" aria-hidden="true" />
+              </button>
+
+              <div className="relative flex flex-1 items-center">
+                <label htmlFor="hero-search-input" className="sr-only">
+                  Search for restaurant, item or more
+                </label>
+                <input
+                  id="hero-search-input"
+                  type="search"
+                  inputMode="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search for restaurant, item or more"
+                  className="min-h-[54px] w-full rounded-[var(--radius-sm)] bg-surface-canvas py-3 pr-12 pl-4 text-sm font-medium text-ink-primary placeholder:text-ink-primary/55 shadow-[var(--shadow-card)]"
+                />
+                {searchQuery ? (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search query"
+                    className="absolute right-2 inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[var(--radius-xs)] text-ink-primary/70 hover:text-ink-primary"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <Search
+                    className="pointer-events-none absolute right-4 h-5 w-5 text-ink-primary/60"
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
             </div>
+          </div>
+
+          {/* 3 White Service Feature Cards */}
+          <div className="relative z-10 mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+            <ul className="grid gap-5 md:grid-cols-3 list-none m-0 p-0">
+              {SERVICE_CARDS.map((card) => (
+                <li key={card.id}>
+                  <a
+                    href={card.href}
+                    onClick={() => setSelectedCategory(card.category)}
+                    className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-[24px] bg-surface-canvas p-6 text-ink-primary no-underline shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-instant)] hover:-translate-y-1 dark:bg-ink-primary dark:text-surface-canvas dark:border dark:border-surface-canvas/15"
+                  >
+                    <div className="relative z-10 max-w-[65%]">
+                      <h2 className="text-[22px] leading-tight font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas">
+                        {card.title}
+                      </h2>
+                      <p className="mt-1 text-xs font-bold tracking-wide text-ink-primary/60 dark:text-surface-canvas/65">
+                        {card.subtitle}
+                      </p>
+                      <span className="mt-2.5 inline-block rounded-full bg-brand-accent/12 px-3 py-1 text-xs font-extrabold text-brand-accent">
+                        {card.offer}
+                      </span>
+                    </div>
+
+                    <span
+                      className="relative z-10 mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-accent text-surface-canvas transition-transform duration-[var(--duration-instant)] group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
+                      <ArrowRight className="h-5 w-5" />
+                    </span>
+
+                    <img
+                      src={card.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-4 -bottom-4 h-36 w-36 rounded-full object-cover shadow-lg transition-transform duration-[var(--duration-fast)] group-hover:scale-105"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* Curated Collections Strip */}
-        <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-          <div className="flex items-center gap-2">
-            <Flame className="h-5 w-5 text-brand-accent" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-ink-primary dark:text-surface-canvas">
-              Curated Collections
+        {/* "Order our best food options" 2-Row Carousel (matches Screenshot 1) */}
+        <section className="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:px-6">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-[22px] font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas">
+              Order our best food options
             </h2>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollFoodCarousel(-1)}
+                aria-label="Scroll food options left"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink-primary/10 text-ink-primary transition-colors hover:bg-ink-primary/20 dark:bg-surface-canvas/15 dark:text-surface-canvas dark:hover:bg-surface-canvas/25"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollFoodCarousel(1)}
+                aria-label="Scroll food options right"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink-primary/10 text-ink-primary transition-colors hover:bg-ink-primary/20 dark:bg-surface-canvas/15 dark:text-surface-canvas dark:hover:bg-surface-canvas/25"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          <ul className="mt-4 grid gap-4 sm:grid-cols-3 list-none m-0 p-0">
-            {COLLECTIONS.map((col) => (
-              <li key={col.id}>
-                <a
-                  href={col.href}
-                  onClick={() => setSelectedCategory(col.targetCategory)}
-                  className="group relative flex min-h-[160px] flex-col justify-end overflow-hidden rounded-[var(--radius-md)] bg-surface-inverse p-5 text-surface-canvas no-underline shadow-[var(--shadow-card)]"
-                >
-                  <img
-                    src={col.image}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-[var(--duration-fast)] group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-surface-inverse via-surface-inverse/55 to-transparent" />
-                  <div className="relative z-10">
-                    <span className="inline-block rounded-[var(--radius-xs)] bg-brand-accent px-2 py-0.5 text-[11px] font-bold text-surface-inverse">
-                      {col.tag}
+          <ul
+            ref={foodCarouselRef}
+            aria-label="Order our best food options"
+            className="mt-6 grid grid-flow-col grid-rows-2 auto-cols-[124px] sm:auto-cols-[152px] gap-x-4 gap-y-6 overflow-x-auto pb-4 list-none m-0 p-0"
+          >
+            {FOOD_OPTIONS.map((item) => {
+              const isSelected =
+                selectedCategory === item.category &&
+                (item.query ? searchQuery === item.query : true) &&
+                selectedCategory !== 'all';
+              return (
+                <li key={item.id}>
+                  <a
+                    href="#restaurants"
+                    onClick={() => {
+                      setSelectedCategory(item.category);
+                      setSearchQuery(item.query);
+                    }}
+                    className="group flex flex-col items-center text-center no-underline"
+                  >
+                    <span
+                      className={`h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-full border-4 shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-instant)] group-hover:scale-105 ${
+                        isSelected
+                          ? 'border-brand-accent'
+                          : 'border-ink-primary/10 dark:border-surface-canvas/15'
+                      }`}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.label}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
                     </span>
-                    <h3 className="mt-2 text-md font-bold text-surface-canvas">
-                      {col.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-surface-canvas/85">
-                      {col.subtitle}
-                    </p>
-                  </div>
-                </a>
-              </li>
-            ))}
+                    <span className="mt-2.5 text-sm font-semibold text-ink-primary/85 group-hover:text-brand-accent dark:text-surface-canvas/90">
+                      {item.label}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
