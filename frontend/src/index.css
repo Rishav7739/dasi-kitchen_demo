@@ -181,6 +181,16 @@ dialog.auth-dialog[open] {
   border-color: rgba(255, 255, 255, 0.16);
 }
 
+/* Hide scrollbar for clean horizontal carousels while keeping scrollability */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,

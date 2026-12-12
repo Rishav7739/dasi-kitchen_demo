@@ -344,23 +344,23 @@ export default function App() {
         ) : (
           <>
         {/* Swiggy-Style Vibrant Orange Hero + 3 Service Cards */}
-        <section className="relative overflow-hidden bg-brand-accent pt-8 pb-12 sm:pt-12 sm:pb-16">
+        <section className="relative overflow-hidden bg-brand-accent pt-10 pb-14 sm:pt-14 sm:pb-16">
           {/* Decorative Side Food Photography (matches reference composition) */}
           <img
             src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=80"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-6 -left-16 hidden h-64 w-64 rounded-full object-cover shadow-2xl ring-8 ring-surface-canvas/15 xl:block"
+            className="pointer-events-none absolute top-8 -left-20 hidden h-64 w-64 rounded-full object-cover shadow-2xl ring-8 ring-surface-canvas/15 xl:block 2xl:-left-12 2xl:h-72 2xl:w-72"
           />
           <img
             src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&q=80"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-6 -right-16 hidden h-64 w-64 rounded-full object-cover shadow-2xl ring-8 ring-surface-canvas/15 xl:block"
+            className="pointer-events-none absolute top-8 -right-20 hidden h-64 w-64 rounded-full object-cover shadow-2xl ring-8 ring-surface-canvas/15 xl:block 2xl:-right-12 2xl:h-72 2xl:w-72"
           />
 
-          <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6">
-            <h1 className="mx-auto max-w-3xl text-[28px] leading-[1.18] font-extrabold tracking-tight text-surface-canvas sm:text-[44px]">
+          <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
+            <h1 className="mx-auto max-w-3xl text-[30px] leading-[1.15] font-extrabold tracking-tight text-surface-canvas sm:text-[46px]">
               Order food &amp; groceries. Discover best restaurants. Dasi it!
             </h1>
 
@@ -420,29 +420,29 @@ export default function App() {
           </div>
 
           {/* 3 White Service Feature Cards */}
-          <div className="relative z-10 mx-auto mt-10 max-w-6xl px-4 sm:px-6">
-            <ul className="grid gap-5 md:grid-cols-3 list-none m-0 p-0">
+          <div className="relative z-10 mx-auto mt-12 max-w-6xl px-4 sm:px-6">
+            <ul className="grid gap-6 md:grid-cols-3 list-none m-0 p-0">
               {SERVICE_CARDS.map((card) => (
                 <li key={card.id}>
                   <a
                     href={card.href}
                     onClick={() => setSelectedCategory(card.category)}
-                    className="group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-[24px] bg-surface-canvas p-6 text-ink-primary no-underline shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-instant)] hover:-translate-y-1 dark:bg-ink-primary dark:text-surface-canvas dark:border dark:border-surface-canvas/15"
+                    className="group relative flex min-h-[248px] flex-col justify-between overflow-hidden rounded-[28px] bg-surface-canvas p-7 text-ink-primary no-underline shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-instant)] hover:-translate-y-1 dark:border dark:border-surface-canvas/15 dark:bg-ink-primary dark:text-surface-canvas"
                   >
-                    <div className="relative z-10 max-w-[65%]">
-                      <h2 className="text-[22px] leading-tight font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas">
+                    <div className="relative z-10 max-w-[68%]">
+                      <h2 className="text-[24px] leading-tight font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas">
                         {card.title}
                       </h2>
-                      <p className="mt-1 text-xs font-bold tracking-wide text-ink-primary/60 dark:text-surface-canvas/65">
+                      <p className="mt-1 text-xs font-bold tracking-wider text-ink-primary/60 dark:text-surface-canvas/65">
                         {card.subtitle}
                       </p>
-                      <span className="mt-2.5 inline-block rounded-full bg-brand-accent/12 px-3 py-1 text-xs font-extrabold text-brand-accent">
+                      <span className="mt-3 inline-block rounded-full bg-brand-accent/12 px-3 py-1 text-xs font-extrabold text-brand-accent">
                         {card.offer}
                       </span>
                     </div>
 
                     <span
-                      className="relative z-10 mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-accent text-surface-canvas transition-transform duration-[var(--duration-instant)] group-hover:translate-x-1"
+                      className="relative z-10 mt-8 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-accent text-surface-canvas transition-transform duration-[var(--duration-instant)] group-hover:translate-x-1"
                       aria-hidden="true"
                     >
                       <ArrowRight className="h-5 w-5" />
@@ -452,7 +452,7 @@ export default function App() {
                       src={card.image}
                       alt=""
                       aria-hidden="true"
-                      className="pointer-events-none absolute -right-4 -bottom-4 h-36 w-36 rounded-full object-cover shadow-lg transition-transform duration-[var(--duration-fast)] group-hover:scale-105"
+                      className="pointer-events-none absolute -right-5 -bottom-5 h-40 w-40 rounded-full object-cover shadow-lg transition-transform duration-[var(--duration-fast)] group-hover:scale-105"
                     />
                   </a>
                 </li>
@@ -462,9 +462,9 @@ export default function App() {
         </section>
 
         {/* "Order our best food options" 2-Row Carousel (matches Screenshot 1) */}
-        <section className="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 pt-14 pb-6 sm:px-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[22px] font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas">
+            <h2 className="text-[24px] font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas">
               Order our best food options
             </h2>
 
@@ -491,7 +491,7 @@ export default function App() {
           <ul
             ref={foodCarouselRef}
             aria-label="Order our best food options"
-            className="mt-6 grid grid-flow-col grid-rows-2 auto-cols-[124px] sm:auto-cols-[152px] gap-x-4 gap-y-6 overflow-x-auto pb-4 list-none m-0 p-0"
+            className="no-scrollbar mt-7 grid grid-flow-col grid-rows-2 auto-cols-[124px] sm:auto-cols-[156px] gap-x-5 gap-y-7 overflow-x-auto pb-2 list-none m-0 p-0"
           >
             {FOOD_OPTIONS.map((item) => {
               const isSelected =
@@ -509,10 +509,10 @@ export default function App() {
                     className="group flex flex-col items-center text-center no-underline"
                   >
                     <span
-                      className={`h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-full border-4 shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-instant)] group-hover:scale-105 ${
+                      className={`h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-full shadow-md transition-transform duration-[var(--duration-instant)] group-hover:scale-105 ${
                         isSelected
-                          ? 'border-brand-accent'
-                          : 'border-ink-primary/10 dark:border-surface-canvas/15'
+                          ? 'ring-4 ring-brand-accent'
+                          : 'ring-1 ring-ink-primary/10 dark:ring-surface-canvas/15'
                       }`}
                     >
                       <img
@@ -522,7 +522,7 @@ export default function App() {
                         className="h-full w-full object-cover"
                       />
                     </span>
-                    <span className="mt-2.5 text-sm font-semibold text-ink-primary/85 group-hover:text-brand-accent dark:text-surface-canvas/90">
+                    <span className="mt-3 text-sm font-semibold text-ink-primary/85 group-hover:text-brand-accent dark:text-surface-canvas/90">
                       {item.label}
                     </span>
                   </a>

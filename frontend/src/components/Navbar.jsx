@@ -38,11 +38,11 @@ export function Navbar({
         Skip to main content
       </a>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
         {/* Brand */}
         <a
           href="#top"
-          className={`flex shrink-0 items-center gap-2.5 rounded-[var(--radius-xs)] py-1 text-lg font-extrabold tracking-tight no-underline ${
+          className={`flex shrink-0 items-center gap-2.5 rounded-[var(--radius-xs)] py-1 text-lg font-extrabold tracking-tight whitespace-nowrap no-underline ${
             isStorefront
               ? 'text-surface-canvas'
               : 'text-ink-primary dark:text-surface-canvas'
@@ -62,12 +62,12 @@ export function Navbar({
         </a>
 
         {/* Desktop Nav Links */}
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
-          <ul className="flex items-center gap-5 list-none m-0 p-0">
+        <nav aria-label="Primary" className="hidden items-center gap-4 lg:flex">
+          <ul className="flex items-center gap-4 list-none m-0 p-0">
             <li>
               <a
                 href="#restaurants"
-                className={`inline-flex min-h-[44px] items-center rounded-[var(--radius-xs)] px-2 text-sm font-bold no-underline transition-opacity hover:opacity-80 ${
+                className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[var(--radius-xs)] px-2 text-sm font-bold no-underline transition-opacity hover:opacity-80 ${
                   isStorefront
                     ? 'text-surface-canvas'
                     : 'text-ink-primary dark:text-surface-canvas'
@@ -79,7 +79,7 @@ export function Navbar({
             <li>
               <a
                 href="#directory"
-                className={`inline-flex min-h-[44px] items-center rounded-[var(--radius-xs)] px-2 text-sm font-bold no-underline transition-opacity hover:opacity-80 ${
+                className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[var(--radius-xs)] px-2 text-sm font-bold no-underline transition-opacity hover:opacity-80 ${
                   isStorefront
                     ? 'text-surface-canvas'
                     : 'text-ink-primary dark:text-surface-canvas'
@@ -91,7 +91,7 @@ export function Navbar({
             <li>
               <a
                 href="#groceries"
-                className={`inline-flex min-h-[44px] items-center gap-1 rounded-[var(--radius-sm)] px-4 py-2 text-sm font-bold no-underline transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-[var(--radius-sm)] px-4 py-2 text-sm font-bold no-underline transition-colors ${
                   isStorefront
                     ? 'border border-surface-canvas/85 text-surface-canvas hover:bg-surface-canvas hover:text-brand-accent'
                     : 'border border-ink-primary/25 text-ink-primary hover:bg-surface-inverse hover:text-surface-canvas dark:border-surface-canvas/25 dark:text-surface-canvas'
