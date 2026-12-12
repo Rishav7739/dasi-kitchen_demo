@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Sparkles, RotateCcw, Truck } from 'lucide-react';
-import { CATEGORIES, GROCERY_ITEMS, RESTAURANTS } from './data/catalog';
+import { Sparkles, RotateCcw, Truck, ArrowUpRight, Flame, ShieldCheck } from 'lucide-react';
+import { CATEGORIES, COLLECTIONS, GROCERY_ITEMS, RESTAURANTS } from './data/catalog';
 import {
   INITIAL_ORDERS,
   INITIAL_PARTNERS,
@@ -14,6 +14,7 @@ import { RestaurantCard } from './components/RestaurantCard';
 import { GroceryCard } from './components/GroceryCard';
 import { CartDialog } from './components/CartDialog';
 import { AuthDialog } from './components/AuthDialog';
+import { RestaurantMenuDialog } from './components/RestaurantMenuDialog';
 import { RolePortal } from './components/RolePortal';
 import { Footer } from './components/Footer';
 
@@ -28,6 +29,8 @@ export default function App() {
   const [locationState, setLocationState] = useState('idle'); // idle | loading | error
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [sortBy, setSortBy] = useState('relevance'); // relevance | rating | fastest
+  const [selectedRestaurant, setSelectedRestaurant] = useState(null);
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -168,6 +171,14 @@ export default function App() {
     };
   }, []);
 
+  const authHeaders = () => {
+    const headers = { 'Content-Type': 'application/json' };
+    if (authSession?.token) {
+      headers.Authorization = `Bearer ${authSession.token}`;
+    }
+    return headers;
+  };
+
   const handleUpdateOrderStatus = async (orderId, nextStatus) => {
     setOrders((prev) =>
       prev.map((o) => (o.id === orderId ? { ...o, status: nextStatus } : o))
@@ -176,7 +187,7 @@ export default function App() {
     try {
       await fetch(`/api/orders/${orderId}/status`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ status: nextStatus, role: activeRole }),
       });
     } catch {
@@ -191,7 +202,7 @@ export default function App() {
     try {
       await fetch(`/api/staff/${staffId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ role: activeRole }),
       });
     } catch {
@@ -206,7 +217,7 @@ export default function App() {
     try {
       await fetch(`/api/partners/${partnerId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ role: activeRole }),
       });
     } catch {
@@ -219,7 +230,7 @@ export default function App() {
     try {
       await fetch('/api/system/flags', {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({ role: activeRole, ...updates }),
       });
     } catch {
@@ -230,7 +241,7 @@ export default function App() {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredRestaurants = useMemo(() => {
-    return restaurantsData.filter((r) => {
+    const list = restaurantsData.filter((r) => {
       const matchesCategory =
         selectedCategory === 'all' || r.category === selectedCategory;
       const matchesQuery =
@@ -240,7 +251,15 @@ export default function App() {
         r.featuredItem.name.toLowerCase().includes(normalizedQuery);
       return matchesCategory && matchesQuery;
     });
-  }, [restaurantsData, selectedCategory, normalizedQuery]);
+
+    if (sortBy === 'rating') {
+      return [...list].sort((a, b) => b.rating - a.rating);
+    }
+    if (sortBy === 'fastest') {
+      return [...list].sort((a, b) => (a.etaMax || 30) - (b.etaMax || 30));
+    }
+    return list;
+  }, [restaurantsData, selectedCategory, normalizedQuery, sortBy]);
 
   const filteredGroceries = useMemo(() => {
     return groceriesData.filter((g) => {
@@ -329,28 +348,62 @@ export default function App() {
                     onClear={() => setSearchQuery('')}
                   />
                 </div>
+
+                {/* Trust Metrics Strip */}
+                <ul className="mt-6 grid grid-cols-3 gap-3 border-t border-ink-primary/10 pt-5 dark:border-surface-canvas/15 list-none m-0 p-0">
+                  <li>
+                    <p className="text-md font-bold text-ink-primary dark:text-surface-canvas">25 mins</p>
+                    <p className="text-xs text-ink-primary/70 dark:text-surface-canvas/70">Hot kitchen avg</p>
+                  </li>
+                  <li>
+                    <p className="text-md font-bold text-brand-accent">12 mins</p>
+                    <p className="text-xs text-ink-primary/70 dark:text-surface-canvas/70">Express groceries</p>
+                  </li>
+                  <li>
+                    <p className="text-md font-bold text-ink-primary dark:text-surface-canvas">4.8 ★</p>
+                    <p className="text-xs text-ink-primary/70 dark:text-surface-canvas/70">Verified kitchens</p>
+                  </li>
+                </ul>
               </div>
 
-              {/* Hero Feature Card */}
+              {/* Hero Visual Collage Card */}
               <div className="lg:col-span-5">
-                <div className="surface-inverse overflow-hidden rounded-[var(--radius-md)] bg-surface-inverse p-6 text-surface-canvas shadow-[var(--shadow-card)]">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-accent">
+                <div className="surface-inverse relative overflow-hidden rounded-[var(--radius-md)] bg-surface-inverse p-6 text-surface-canvas shadow-[var(--shadow-card)] dark:border dark:border-surface-canvas/15">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="overflow-hidden rounded-[var(--radius-sm)] aspect-[4/3]">
+                      <img
+                        src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80"
+                        alt="Smoked butter chicken bowl"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="overflow-hidden rounded-[var(--radius-sm)] aspect-[4/3]">
+                      <img
+                        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80"
+                        alt="Wood-fired Neapolitan pizza"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-accent">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                     <span>Chef’s Daily Spotlight</span>
                   </div>
-                  <h2 className="mt-2 text-lg font-bold text-surface-canvas">
+                  <h2 className="mt-1.5 text-lg font-bold text-surface-canvas">
                     20% Off First Kitchen &amp; Grocery Bundle
                   </h2>
-                  <p className="mt-2 text-sm text-surface-canvas/80">
+                  <p className="mt-1.5 text-xs leading-relaxed text-surface-canvas/80">
                     Combine any restaurant main with 12-minute express produce in a single
                     checkout with zero extra service fees.
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-3">
+                  <div className="mt-4 flex flex-wrap gap-3">
                     <a
                       href="#restaurants"
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-xs)] bg-brand-accent px-5 py-2.5 text-sm font-bold text-surface-inverse no-underline transition-opacity duration-[var(--duration-instant)] hover:opacity-90"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-xs)] bg-brand-accent px-5 py-2.5 text-sm font-bold text-surface-inverse no-underline transition-opacity duration-[var(--duration-instant)] hover:opacity-90"
                     >
-                      Browse Restaurants
+                      <span>Browse Restaurants</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                     <a
                       href="#groceries"
@@ -363,11 +416,14 @@ export default function App() {
               </div>
             </div>
 
-            {/* Category Filter Pills */}
-            <div className="mt-8">
+            {/* Visual Category Ribbon */}
+            <div className="mt-10">
+              <h2 className="text-md font-bold text-ink-primary dark:text-surface-canvas">
+                What’s on your mind?
+              </h2>
               <ul
                 aria-label="Filter by category"
-                className="flex gap-2 overflow-x-auto pb-2 list-none m-0 p-0"
+                className="mt-4 flex gap-4 overflow-x-auto pb-2 list-none m-0 p-0"
               >
                 {categoriesData.map((cat) => {
                   const active = selectedCategory === cat.id;
@@ -377,13 +433,21 @@ export default function App() {
                         type="button"
                         onClick={() => setSelectedCategory(cat.id)}
                         aria-pressed={active}
-                        className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] px-4 py-2 text-sm font-semibold transition-colors duration-[var(--duration-instant)] ${
+                        className={`group flex min-h-[44px] flex-col items-center gap-2 rounded-[var(--radius-md)] border px-3 py-2.5 text-xs font-bold transition-all duration-[var(--duration-instant)] ${
                           active
-                            ? 'bg-surface-inverse text-surface-canvas dark:bg-brand-accent dark:text-surface-inverse'
-                            : 'border border-ink-primary/20 bg-surface-canvas text-ink-primary hover:border-ink-primary dark:border-surface-canvas/20 dark:bg-ink-primary dark:text-surface-canvas dark:hover:border-brand-accent'
+                            ? 'border-ink-primary bg-surface-inverse text-surface-canvas shadow-[var(--shadow-card)] dark:border-brand-accent dark:bg-brand-accent dark:text-surface-inverse'
+                            : 'border-ink-primary/10 bg-surface-canvas text-ink-primary hover:border-ink-primary/40 dark:border-surface-canvas/15 dark:bg-ink-primary dark:text-surface-canvas dark:hover:border-brand-accent'
                         }`}
                       >
-                        <span>{cat.label}</span>
+                        <span className="h-14 w-14 overflow-hidden rounded-[var(--radius-sm)] bg-surface-inverse/10">
+                          <img
+                            src={cat.image}
+                            alt=""
+                            aria-hidden="true"
+                            className="h-full w-full object-cover transition-transform duration-[var(--duration-instant)] group-hover:scale-105"
+                          />
+                        </span>
+                        <span className="whitespace-nowrap">{cat.label}</span>
                       </button>
                     </li>
                   );
@@ -391,6 +455,47 @@ export default function App() {
               </ul>
             </div>
           </div>
+        </section>
+
+        {/* Curated Collections Strip */}
+        <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
+          <div className="flex items-center gap-2">
+            <Flame className="h-5 w-5 text-brand-accent" aria-hidden="true" />
+            <h2 className="text-lg font-bold text-ink-primary dark:text-surface-canvas">
+              Curated Collections
+            </h2>
+          </div>
+
+          <ul className="mt-4 grid gap-4 sm:grid-cols-3 list-none m-0 p-0">
+            {COLLECTIONS.map((col) => (
+              <li key={col.id}>
+                <a
+                  href={col.href}
+                  onClick={() => setSelectedCategory(col.targetCategory)}
+                  className="group relative flex min-h-[160px] flex-col justify-end overflow-hidden rounded-[var(--radius-md)] bg-surface-inverse p-5 text-surface-canvas no-underline shadow-[var(--shadow-card)]"
+                >
+                  <img
+                    src={col.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-[var(--duration-fast)] group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-surface-inverse via-surface-inverse/55 to-transparent" />
+                  <div className="relative z-10">
+                    <span className="inline-block rounded-[var(--radius-xs)] bg-brand-accent px-2 py-0.5 text-[11px] font-bold text-surface-inverse">
+                      {col.tag}
+                    </span>
+                    <h3 className="mt-2 text-md font-bold text-surface-canvas">
+                      {col.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-surface-canvas/85">
+                      {col.subtitle}
+                    </p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Top Restaurants Section */}
@@ -405,6 +510,28 @@ export default function App() {
                 {filteredRestaurants.length === 1 ? 'kitchen' : 'kitchens'} delivering to{' '}
                 <span className="font-semibold text-ink-primary dark:text-surface-canvas">{ADDRESSES[addressIdx]}</span>
               </p>
+            </div>
+
+            <div className="flex items-center gap-2" role="group" aria-label="Sort restaurants">
+              {[
+                { id: 'relevance', label: 'Relevance' },
+                { id: 'fastest', label: 'Fastest Delivery' },
+                { id: 'rating', label: 'Top Rated' },
+              ].map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setSortBy(option.id)}
+                  aria-pressed={sortBy === option.id}
+                  className={`min-h-[40px] rounded-[var(--radius-xs)] px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    sortBy === option.id
+                      ? 'bg-surface-inverse text-surface-canvas dark:bg-brand-accent dark:text-surface-inverse'
+                      : 'border border-ink-primary/20 text-ink-primary hover:border-ink-primary dark:border-surface-canvas/20 dark:text-surface-canvas dark:hover:border-brand-accent'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -433,6 +560,7 @@ export default function App() {
                   restaurant={restaurant}
                   quantityInCart={getQty(restaurant.featuredItem.id)}
                   onAddItem={addToCart}
+                  onOpenMenu={(rest) => setSelectedRestaurant(rest)}
                 />
               ))}
             </ul>
@@ -505,6 +633,14 @@ export default function App() {
         open={authOpen}
         onClose={() => setAuthOpen(false)}
         onLoginSuccess={handleLoginSuccess}
+      />
+
+      <RestaurantMenuDialog
+        restaurant={selectedRestaurant}
+        onClose={() => setSelectedRestaurant(null)}
+        getQty={getQty}
+        onAddItem={addToCart}
+        onDecrementItem={decrementItem}
       />
     </div>
   );

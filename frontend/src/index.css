@@ -127,9 +127,34 @@ dialog.cart-dialog[open] {
 }
 
 dialog.cart-dialog::backdrop,
-dialog.auth-dialog::backdrop {
+dialog.auth-dialog::backdrop,
+dialog.menu-dialog::backdrop {
   background-color: rgba(2, 6, 12, 0.56);
   backdrop-filter: blur(2px);
+}
+
+dialog.menu-dialog {
+  display: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(2, 6, 12, 0.12);
+  border-radius: var(--radius-md);
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  background-color: var(--color-surface-canvas);
+  color: var(--color-ink-primary);
+  box-shadow: var(--shadow-card);
+}
+
+dialog.menu-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dark dialog.menu-dialog {
+  background-color: var(--color-ink-primary);
+  color: var(--color-surface-canvas);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 dialog.auth-dialog {

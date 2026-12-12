@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Star, Clock, Plus, Check, Loader2 } from 'lucide-react';
+import { Star, Clock, Plus, Check, Loader2, UtensilsCrossed } from 'lucide-react';
 
-export function RestaurantCard({ restaurant, quantityInCart, onAddItem }) {
+export function RestaurantCard({ restaurant, quantityInCart, onAddItem, onOpenMenu }) {
   const [adding, setAdding] = useState(false);
   const { featuredItem } = restaurant;
 
@@ -80,6 +80,16 @@ export function RestaurantCard({ restaurant, quantityInCart, onAddItem }) {
                 ${featuredItem.price.toFixed(2)}
               </p>
             </div>
+
+            <button
+              type="button"
+              onClick={() => onOpenMenu?.(restaurant)}
+              aria-label={`View full menu for ${restaurant.name}`}
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-xs)] border border-ink-primary/20 bg-surface-canvas px-3 py-2 text-xs font-semibold text-ink-primary transition-colors duration-[var(--duration-instant)] hover:border-ink-primary dark:border-surface-canvas/20 dark:bg-surface-inverse dark:text-surface-canvas dark:hover:border-brand-accent"
+            >
+              <UtensilsCrossed className="h-3.5 w-3.5 text-brand-accent" aria-hidden="true" />
+              <span>Menu</span>
+            </button>
 
             <button
               type="button"

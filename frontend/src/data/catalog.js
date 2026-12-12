@@ -1,10 +1,70 @@
 export const CATEGORIES = [
-  { id: 'all', label: 'All', count: 12 },
-  { id: 'indian', label: 'Indian & Bowls', count: 4 },
-  { id: 'pizza', label: 'Artisan Pizza', count: 2 },
-  { id: 'asian', label: 'Asian & Sushi', count: 2 },
-  { id: 'groceries', label: 'Fresh Groceries', count: 4 },
-  { id: 'healthy', label: 'Salads & Healthy', count: 2 },
+  {
+    id: 'all',
+    label: 'All',
+    count: 12,
+    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=80',
+  },
+  {
+    id: 'indian',
+    label: 'Indian & Bowls',
+    count: 4,
+    image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=300&q=80',
+  },
+  {
+    id: 'pizza',
+    label: 'Artisan Pizza',
+    count: 2,
+    image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=300&q=80',
+  },
+  {
+    id: 'asian',
+    label: 'Asian & Sushi',
+    count: 2,
+    image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=300&q=80',
+  },
+  {
+    id: 'groceries',
+    label: 'Fresh Groceries',
+    count: 4,
+    image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80',
+  },
+  {
+    id: 'healthy',
+    label: 'Salads & Healthy',
+    count: 2,
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80',
+  },
+];
+
+export const COLLECTIONS = [
+  {
+    id: 'col-1',
+    tag: 'EXPRESS 12 MIN',
+    title: 'Morning Pantry & Bakery',
+    subtitle: 'Sourdough, pasture-raised eggs, and cold-pressed juice.',
+    targetCategory: 'groceries',
+    href: '#groceries',
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80',
+  },
+  {
+    id: 'col-2',
+    tag: 'TOP RATED 4.8★',
+    title: 'Chef’s Signature Bowls',
+    subtitle: 'Slow-simmered curries, tonkotsu ramen, and harvest grains.',
+    targetCategory: 'indian',
+    href: '#restaurants',
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80',
+  },
+  {
+    id: 'col-3',
+    tag: 'WOOD-FIRED',
+    title: 'Neapolitan & Craft Pies',
+    subtitle: 'Blistered crusts, San Marzano tomatoes, and hot honey.',
+    targetCategory: 'pizza',
+    href: '#restaurants',
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80',
+  },
 ];
 
 export const RESTAURANTS = [
@@ -15,6 +75,7 @@ export const RESTAURANTS = [
     cuisines: ['North Indian', 'Biryani', 'Tandoor'],
     rating: 4.8,
     deliveryMinutes: '20–25 mins',
+    etaMax: 25,
     priceForTwo: '$28',
     offer: '20% OFF UP TO $8',
     isOpen: true,
@@ -24,6 +85,29 @@ export const RESTAURANTS = [
       price: 14.5,
       description: 'Charred chicken tikka in creamy tomato-fenugreek gravy with saffron basmati.',
     },
+    menu: [
+      {
+        id: 'item-101',
+        name: 'Smoked Butter Chicken Bowl',
+        price: 14.5,
+        tag: 'Bestseller',
+        description: 'Charred chicken tikka in creamy tomato-fenugreek gravy with saffron basmati.',
+      },
+      {
+        id: 'item-101b',
+        name: 'Hyderabadi Jackfruit Biryani',
+        price: 13.75,
+        tag: 'Plant-Based',
+        description: 'Aged basmati layered with caramelized onions, mint, and whole spices.',
+      },
+      {
+        id: 'item-101c',
+        name: 'Garlic Butter Naan & Raita',
+        price: 4.5,
+        tag: 'Side',
+        description: 'Tandoor-baked flatbread brushed with roasted garlic and cilantro.',
+      },
+    ],
     image:
       'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80',
   },
@@ -34,6 +118,7 @@ export const RESTAURANTS = [
     cuisines: ['Neapolitan Pizza', 'Pasta', 'Desserts'],
     rating: 4.7,
     deliveryMinutes: '25–30 mins',
+    etaMax: 30,
     priceForTwo: '$34',
     offer: 'FREE GARLIC KNOTS',
     isOpen: true,
@@ -43,6 +128,29 @@ export const RESTAURANTS = [
       price: 16.0,
       description: 'San Marzano tomatoes, fior di latte mozzarella, fresh basil, and olive oil.',
     },
+    menu: [
+      {
+        id: 'item-102',
+        name: 'Wood-Fired Margherita',
+        price: 16.0,
+        tag: 'Bestseller',
+        description: 'San Marzano tomatoes, fior di latte mozzarella, fresh basil, and olive oil.',
+      },
+      {
+        id: 'item-102b',
+        name: 'Truffle Mushroom & Ricotta Pie',
+        price: 18.5,
+        tag: 'Chef Special',
+        description: 'Roasted cremini, whipped lemon ricotta, thyme, and black truffle oil.',
+      },
+      {
+        id: 'item-102c',
+        name: 'Rosemary Garlic Knots (6 pcs)',
+        price: 6.25,
+        tag: 'Side',
+        description: 'Warm dough knots tossed in garlic herb butter with marinara dip.',
+      },
+    ],
     image:
       'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
   },
@@ -53,6 +161,7 @@ export const RESTAURANTS = [
     cuisines: ['Japanese', 'Ramen', 'Sushi'],
     rating: 4.9,
     deliveryMinutes: '18–24 mins',
+    etaMax: 24,
     priceForTwo: '$38',
     offer: '$5 OFF OVER $25',
     isOpen: true,
@@ -62,6 +171,29 @@ export const RESTAURANTS = [
       price: 15.75,
       description: '18-hour pork broth, chashu belly, ajitama egg, scallions, and nori.',
     },
+    menu: [
+      {
+        id: 'item-103',
+        name: 'Tonkotsu Miso Ramen',
+        price: 15.75,
+        tag: 'Bestseller',
+        description: '18-hour pork broth, chashu belly, ajitama egg, scallions, and nori.',
+      },
+      {
+        id: 'item-103b',
+        name: 'Spicy Salmon Crispy Rice (6 pcs)',
+        price: 14.25,
+        tag: 'Popular',
+        description: 'Seared sushi rice cakes topped with spicy salmon tartare and jalapeño.',
+      },
+      {
+        id: 'item-103c',
+        name: 'Yuzu Edamame',
+        price: 5.5,
+        tag: 'Plant-Based',
+        description: 'Steamed edamame pods tossed in sea salt and yuzu chili oil.',
+      },
+    ],
     image:
       'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
   },
@@ -72,6 +204,7 @@ export const RESTAURANTS = [
     cuisines: ['Salads', 'Grain Bowls', 'Cold-Pressed'],
     rating: 4.6,
     deliveryMinutes: '15–20 mins',
+    etaMax: 20,
     priceForTwo: '$24',
     offer: 'ZERO DELIVERY FEE',
     isOpen: true,
@@ -81,6 +214,22 @@ export const RESTAURANTS = [
       price: 13.25,
       description: 'Roasted sweet potato, crispy chickpeas, kale, avocado, and tahini dressing.',
     },
+    menu: [
+      {
+        id: 'item-104',
+        name: 'Avocado Quinoa Harvest Bowl',
+        price: 13.25,
+        tag: 'Plant-Based',
+        description: 'Roasted sweet potato, crispy chickpeas, kale, avocado, and tahini dressing.',
+      },
+      {
+        id: 'item-104b',
+        name: 'Grilled Harissa Chicken Salad',
+        price: 14.75,
+        tag: 'High Protein',
+        description: 'Baby greens, charred corn, pickled red onion, feta, and citrus vinaigrette.',
+      },
+    ],
     image:
       'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
   },
@@ -91,6 +240,7 @@ export const RESTAURANTS = [
     cuisines: ['Street Food', 'Chaat', 'South Indian'],
     rating: 4.5,
     deliveryMinutes: '22–28 mins',
+    etaMax: 28,
     priceForTwo: '$20',
     offer: 'BUY 1 GET 1 CHAI',
     isOpen: true,
@@ -100,6 +250,22 @@ export const RESTAURANTS = [
       price: 11.5,
       description: 'Fermented rice crepe stuffed with spiced potato masala and coconut chutney.',
     },
+    menu: [
+      {
+        id: 'item-105',
+        name: 'Crispy Masala Dosa',
+        price: 11.5,
+        tag: 'Bestseller',
+        description: 'Fermented rice crepe stuffed with spiced potato masala and coconut chutney.',
+      },
+      {
+        id: 'item-105b',
+        name: 'Cardamom Masala Chai (2 Cups)',
+        price: 5.0,
+        tag: '2-for-1',
+        description: 'Slow-brewed Assam tea with fresh ginger, green cardamom, and milk.',
+      },
+    ],
     image:
       'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80',
   },
@@ -110,6 +276,7 @@ export const RESTAURANTS = [
     cuisines: ['New York Pizza', 'Calzones'],
     rating: 4.4,
     deliveryMinutes: '35–40 mins',
+    etaMax: 40,
     priceForTwo: '$26',
     offer: 'OPENS AT 11:00 AM',
     isOpen: false,
@@ -119,6 +286,15 @@ export const RESTAURANTS = [
       price: 18.0,
       description: 'Crisp cup-and-char pepperoni drizzled with Calabrian chili honey.',
     },
+    menu: [
+      {
+        id: 'item-106',
+        name: 'Hot Honey Pepperoni Pie',
+        price: 18.0,
+        tag: 'Signature',
+        description: 'Crisp cup-and-char pepperoni drizzled with Calabrian chili honey.',
+      },
+    ],
     image:
       'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80',
   },
