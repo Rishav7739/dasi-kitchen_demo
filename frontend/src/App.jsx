@@ -360,19 +360,19 @@ export default function App() {
           />
 
           <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
-            <h1 className="mx-auto max-w-3xl text-[30px] leading-[1.15] font-extrabold tracking-tight text-surface-canvas sm:text-[46px]">
+            <h1 className="mx-auto max-w-3xl text-[26px] leading-[1.18] font-extrabold tracking-tight text-surface-canvas sm:text-[36px] md:text-[46px]">
               Order food &amp; groceries. Discover best restaurants. Dasi it!
             </h1>
 
             {/* Dual Location + Search Pill Row */}
-            <div className="mx-auto mt-7 flex max-w-3xl flex-col gap-3 sm:flex-row">
+            <div className="mx-auto mt-6 flex max-w-3xl flex-col gap-3 md:mt-7 md:flex-row">
               <button
                 type="button"
                 onClick={handleCycleLocation}
                 disabled={locationState === 'loading'}
                 aria-busy={locationState === 'loading'}
                 title={`Delivery location: ${ADDRESSES[addressIdx]}. Click to switch.`}
-                className="flex min-h-[54px] items-center justify-between gap-2 rounded-[var(--radius-sm)] bg-surface-canvas px-4 py-3 text-left text-sm font-semibold text-ink-primary shadow-[var(--shadow-card)] transition-transform active:scale-[0.99] sm:w-[42%]"
+                className="flex min-h-[52px] items-center justify-between gap-2 rounded-[var(--radius-sm)] bg-surface-canvas px-4 py-3 text-left text-sm font-semibold text-ink-primary shadow-[var(--shadow-card)] transition-transform active:scale-[0.99] md:w-[42%]"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
                   {locationState === 'loading' ? (
@@ -420,29 +420,29 @@ export default function App() {
           </div>
 
           {/* 3 White Service Feature Cards */}
-          <div className="relative z-10 mx-auto mt-12 max-w-6xl px-4 sm:px-6">
-            <ul className="grid gap-6 md:grid-cols-3 list-none m-0 p-0">
+          <div className="relative z-10 mx-auto mt-8 max-w-6xl px-4 sm:mt-12 sm:px-6">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 list-none m-0 p-0">
               {SERVICE_CARDS.map((card) => (
                 <li key={card.id}>
                   <a
                     href={card.href}
                     onClick={() => setSelectedCategory(card.category)}
-                    className="group relative flex min-h-[248px] flex-col justify-between overflow-hidden rounded-[28px] bg-surface-canvas p-7 text-ink-primary no-underline shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-instant)] hover:-translate-y-1 dark:border dark:border-surface-canvas/15 dark:bg-ink-primary dark:text-surface-canvas"
+                    className="group relative flex min-h-[196px] flex-col justify-between overflow-hidden rounded-[22px] bg-surface-canvas p-5 text-ink-primary no-underline shadow-[var(--shadow-card)] transition-transform duration-[var(--duration-instant)] hover:-translate-y-1 dark:border dark:border-surface-canvas/15 dark:bg-ink-primary dark:text-surface-canvas sm:min-h-[248px] sm:rounded-[28px] sm:p-7"
                   >
-                    <div className="relative z-10 max-w-[68%]">
-                      <h2 className="text-[24px] leading-tight font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas">
+                    <div className="relative z-10 max-w-[66%]">
+                      <h2 className="text-[20px] leading-tight font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas sm:text-[24px]">
                         {card.title}
                       </h2>
-                      <p className="mt-1 text-xs font-bold tracking-wider text-ink-primary/60 dark:text-surface-canvas/65">
+                      <p className="mt-1 text-[11px] font-bold tracking-wider text-ink-primary/60 dark:text-surface-canvas/65 sm:text-xs">
                         {card.subtitle}
                       </p>
-                      <span className="mt-3 inline-block rounded-full bg-brand-accent/12 px-3 py-1 text-xs font-extrabold text-brand-accent">
+                      <span className="mt-2.5 inline-block rounded-full bg-brand-accent/12 px-2.5 py-1 text-[11px] font-extrabold text-brand-accent sm:mt-3 sm:px-3 sm:text-xs">
                         {card.offer}
                       </span>
                     </div>
 
                     <span
-                      className="relative z-10 mt-8 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-accent text-surface-canvas transition-transform duration-[var(--duration-instant)] group-hover:translate-x-1"
+                      className="relative z-10 mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-accent text-surface-canvas transition-transform duration-[var(--duration-instant)] group-hover:translate-x-1 sm:mt-8 sm:h-11 sm:w-11"
                       aria-hidden="true"
                     >
                       <ArrowRight className="h-5 w-5" />
@@ -452,7 +452,7 @@ export default function App() {
                       src={card.image}
                       alt=""
                       aria-hidden="true"
-                      className="pointer-events-none absolute -right-5 -bottom-5 h-40 w-40 rounded-full object-cover shadow-lg transition-transform duration-[var(--duration-fast)] group-hover:scale-105"
+                      className="pointer-events-none absolute -right-3 -bottom-3 h-28 w-28 rounded-full object-cover shadow-lg transition-transform duration-[var(--duration-fast)] group-hover:scale-105 sm:-right-5 sm:-bottom-5 sm:h-40 sm:w-40"
                     />
                   </a>
                 </li>
@@ -462,13 +462,13 @@ export default function App() {
         </section>
 
         {/* "Order our best food options" 2-Row Carousel (matches Screenshot 1) */}
-        <section className="mx-auto max-w-7xl px-4 pt-14 pb-6 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 pt-10 pb-4 sm:px-6 sm:pt-14 sm:pb-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[24px] font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas">
+            <h2 className="text-[20px] font-extrabold tracking-tight text-ink-primary dark:text-surface-canvas sm:text-[24px]">
               Order our best food options
             </h2>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => scrollFoodCarousel(-1)}
@@ -491,7 +491,7 @@ export default function App() {
           <ul
             ref={foodCarouselRef}
             aria-label="Order our best food options"
-            className="no-scrollbar mt-7 grid grid-flow-col grid-rows-2 auto-cols-[124px] sm:auto-cols-[156px] gap-x-5 gap-y-7 overflow-x-auto pb-2 list-none m-0 p-0"
+            className="no-scrollbar mt-5 grid grid-flow-col grid-rows-2 auto-cols-[100px] gap-x-4 gap-y-5 overflow-x-auto pb-2 sm:mt-7 sm:auto-cols-[156px] sm:gap-x-5 sm:gap-y-7 list-none m-0 p-0"
           >
             {FOOD_OPTIONS.map((item) => {
               const isSelected =
@@ -509,7 +509,7 @@ export default function App() {
                     className="group flex flex-col items-center text-center no-underline"
                   >
                     <span
-                      className={`h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-full shadow-md transition-transform duration-[var(--duration-instant)] group-hover:scale-105 ${
+                      className={`h-20 w-20 overflow-hidden rounded-full shadow-md transition-transform duration-[var(--duration-instant)] group-hover:scale-105 sm:h-28 sm:w-28 ${
                         isSelected
                           ? 'ring-4 ring-brand-accent'
                           : 'ring-1 ring-ink-primary/10 dark:ring-surface-canvas/15'
@@ -522,7 +522,7 @@ export default function App() {
                         className="h-full w-full object-cover"
                       />
                     </span>
-                    <span className="mt-3 text-sm font-semibold text-ink-primary/85 group-hover:text-brand-accent dark:text-surface-canvas/90">
+                    <span className="mt-2 text-xs font-semibold text-ink-primary/85 group-hover:text-brand-accent dark:text-surface-canvas/90 sm:mt-3 sm:text-sm">
                       {item.label}
                     </span>
                   </a>
@@ -546,7 +546,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2" role="group" aria-label="Sort restaurants">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Sort restaurants">
               {[
                 { id: 'relevance', label: 'Relevance' },
                 { id: 'fastest', label: 'Fastest Delivery' },
@@ -632,7 +632,7 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <ul className="mt-6 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4 list-none m-0 p-0">
+              <ul className="mt-6 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:gap-5 md:grid-cols-4 list-none m-0 p-0">
                 {filteredGroceries.map((item) => (
                   <GroceryCard
                     key={item.id}

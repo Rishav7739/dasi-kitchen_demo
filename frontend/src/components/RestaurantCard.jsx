@@ -71,8 +71,8 @@ export function RestaurantCard({ restaurant, quantityInCart, onAddItem, onOpenMe
         </div>
 
         <div className="border-t border-ink-primary/10 pt-3 dark:border-surface-canvas/15">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-ink-primary dark:text-surface-canvas">
                 {featuredItem.name}
               </p>
@@ -80,6 +80,8 @@ export function RestaurantCard({ restaurant, quantityInCart, onAddItem, onOpenMe
                 ${featuredItem.price.toFixed(2)}
               </p>
             </div>
+
+            <div className="flex shrink-0 items-center gap-2">
 
             <button
               type="button"
@@ -125,6 +127,7 @@ export function RestaurantCard({ restaurant, quantityInCart, onAddItem, onOpenMe
                 </>
               )}
             </button>
+            </div>
           </div>
         </div>
       </div>

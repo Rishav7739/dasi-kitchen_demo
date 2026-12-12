@@ -38,18 +38,18 @@ export function Navbar({
         Skip to main content
       </a>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6 sm:py-3.5">
         {/* Brand */}
         <a
           href="#top"
-          className={`flex shrink-0 items-center gap-2.5 rounded-[var(--radius-xs)] py-1 text-lg font-extrabold tracking-tight whitespace-nowrap no-underline ${
+          className={`flex shrink-0 items-center gap-2 rounded-[var(--radius-xs)] py-1 text-base font-extrabold tracking-tight whitespace-nowrap no-underline sm:gap-2.5 sm:text-lg ${
             isStorefront
               ? 'text-surface-canvas'
               : 'text-ink-primary dark:text-surface-canvas'
           }`}
         >
           <span
-            className={`flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] text-sm font-extrabold ${
+            className={`flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] text-xs font-extrabold sm:h-10 sm:w-10 sm:text-sm ${
               isStorefront
                 ? 'bg-surface-canvas text-brand-accent'
                 : 'bg-surface-inverse text-brand-accent dark:bg-surface-canvas'
